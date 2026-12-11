@@ -5,14 +5,11 @@ import { Card } from './components/Card'
 
 const AirportCard = ({ routes, location, onClick, option }) => (
   <Wrapper>
-    {routes.map((item, i) => {
-      const key = `_${Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1)}`
-
-      return (
+    {routes.map((item, i) => (
         <Card
           isSelected={location.code === item.code}
           hasLocation={Object.keys(location).length}
-          key={key}
+          key={item.code}
           onClick={() => onClick({ [option]: item })}
           code={item.code}
           description={item.description}
@@ -20,8 +17,7 @@ const AirportCard = ({ routes, location, onClick, option }) => (
           countryCode={item.countryCode}
           index={i}
         />
-      )
-    })}
+    ))}
   </Wrapper>
 )
 
